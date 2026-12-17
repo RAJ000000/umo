@@ -167,6 +167,22 @@ main {
   background: white;
 }
 
+.qr-demo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2rem solid white;
+  border-radius: 12rem;
+  background: #982039;
+  color: white;
+  font-size: max(10px, 10rem);
+  line-height: 1.5;
+  font-weight: 900;
+  letter-spacing: .6rem;
+  padding-inline: 8rem;
+}
+
 #matrix {
   width: 100%;
   height: auto;
@@ -939,6 +955,7 @@ button.drawer-row:active {
       </main>
       <main id="code" aria-label="Code" hidden>
         <figure class="qr-card">
+          
           <canvas id="matrix" width="660" height="660" role="img" aria-label="Changing sample QR code with demo text"></canvas>
           <figcaption></figcaption>
         </figure>
@@ -1843,27 +1860,21 @@ return encode;
   let refreshTimer;
 
   // Only sample text goes into the QR. Never encode the displayed profile.
+  let demoMask = 0;
   function drawSample() {
     const canvas = document.getElementById('matrix');
     const context = canvas.getContext('2d');
-    const sample = 'DEMO ONLY. NOT VALID FOR TRAVEL. ' + Date.now();
-    const qr = encodeQR(sample, { minVersion: 4, ecc: 'Q', border: 0 });
+    const qr = encodeQR('demo', { minVersion: 4, ecc: 'Q', border: 0, maskPattern: demoMask });
+    demoMask = (demoMask + 1) % 8;
     const scale = canvas.width / qr.size;
     context.fillStyle = 'white';
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = 'black';
+    context.fillStyle = '#000000';
     qr.data.forEach((row, y) => {
       row.forEach((dark, x) => {
         if (dark) context.fillRect(x * scale, y * scale, scale, scale);
       });
     });
-    // Keep the invalidation visible even if only the image is displayed.
-    context.fillStyle = 'white';
-    context.fillRect(230, 270, 200, 120);
-    context.fillStyle = '#982039';
-    context.textAlign = 'center';
-    context.font = '900 64px Nunito, sans-serif';
-    context.fillText('', 330, 352);
   }
 
   function updateRefresh() {
