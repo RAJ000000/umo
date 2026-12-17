@@ -1870,7 +1870,7 @@ return encode;
     clearInterval(refreshTimer);
     if (app.dataset.screen === 'code' && !document.hidden && drawer.inert) {
       drawSample();
-      refreshTimer = setInterval(drawSample, 5000);
+      refreshTimer = setInterval(drawSample, 200);
     }
   }
 
